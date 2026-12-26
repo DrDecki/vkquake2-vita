@@ -2,14 +2,13 @@
 
 # vkQuake2 for PS Vita
 
-This is Quake II running on the PS Vita with the Vulkan renderer from
-[vkQuake2](https://github.com/kondrak/vkQuake2). Not a software renderer,
-not OpenGL, but the actual Vulkan code. The Vita has no Vulkan
-driver, so this port runs on [VkVita](https://github.com/DrDecki/vkvita), a
-Vulkan layer Claude wrote on top of the Vita's GXM graphics API. Even the
-SPIR-V shaders of vkQuake2 are used. The Vita GPU can't run SPIR-V, so VkVita
-translates them to Cg and compiles them. The compiled shaders ship with the
-VPK, so you don't need the shader compiler on your Vita.
+This is Quake II on the PS Vita with the Vulkan renderer from
+[vkQuake2](https://github.com/kondrak/vkQuake2). The Vita has no Vulkan
+driver, so the port runs on [VkVita](https://github.com/DrDecki/vkvita), a
+Vulkan layer on top of the Vita's GXM graphics API. vkQuake2's own SPIR-V
+shaders are used too. The Vita GPU can't run SPIR-V, so VkVita translates
+them to Cg and compiles them. The compiled shaders ship with the VPK, so you
+don't need the shader compiler on your Vita.
 
 What works:
 
@@ -92,17 +91,17 @@ look speed is `in_lookspeed` and `in_lookinvert 1` inverts the right stick.
 
 Connect the Vita to Wi-Fi before you start the game.
 
-**Hosting on the Vita:** Multiplayer, Start Network Server, pick a map and
-start. Other players connect to the Vita's IP address. The game prints it in
+To host a game on the Vita, pick Multiplayer, Start Network Server, choose a
+map and start. Other players connect to the Vita's IP address. The game prints it in
 the console on startup, and you can also find it in the Vita's network
 settings.
 
-**Joining from the Vita:** Multiplayer, Join Network Server. Servers on your
-local network show up in the list. To join one directly, add its IP address
+To join a game, pick Multiplayer, Join Network Server. Servers on your local
+network show up in the list. To join one directly, add its IP address
 to the address book, for example `192.168.1.20` or `192.168.1.20:27910`. Host
 names are not resolved, so use the IP.
 
-**Playing against a PC:** any Quake II client that speaks the original
+PCs can play with the Vita too. Any Quake II client that speaks the original
 network protocol works. I tested it with
 [Yamagi Quake II](https://www.yamagi.org/quake2/). Put the same `pak` files
 and the `players` folder into its `baseq2` folder and type
